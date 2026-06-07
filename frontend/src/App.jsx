@@ -6,13 +6,21 @@ import ProgresoView from './views/ProgresoView';
 import RecordatoriosView from './views/RecordatoriosView';
 import EjerciciosView from './views/EjerciciosView';
 import PerfilModal from './components/PerfilModal';
+import { useEffect } from 'react';
+import { iniciarVerificacionPeriodica, solicitarPermiso } from './services/notificacionesService';
 
 function AppContent() {
   const { token, usuario, logout } = useAuth();
   const [pantalla, setPantalla] = useState('dashboard');
   const [mostrarPerfil, setMostrarPerfil] = useState(false);
   const [nombreUsuario, setNombreUsuario] = useState(usuario?.nombre || '');
-
+ useEffect(() => {
+  if (token) {
+    solicitarPermiso();
+    const intervalo = iniciarVerificacionPeriodica();
+    return () => clearInterval(intervalo);
+  }
+}, [token]);
   if (!token) {
     return <LoginView onLogin={() => setPantalla('dashboard')} />;
   }
