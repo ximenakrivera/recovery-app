@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { getProgreso } from '../services/apiService';
+import ReporteModal from '../components/ReporteModal';
 
 export default function ProgresoView() {
   const [datos, setDatos] = useState(null);
   const [dias, setDias] = useState(7);
   const [cargando, setCargando] = useState(true);
+  const [mostrarReporte, setMostrarReporte] = useState(false);
 
   useEffect(() => {
     cargarProgreso();
@@ -28,7 +30,16 @@ export default function ProgresoView() {
 
   return (
     <div style={styles.container}>
-      <h2 style={styles.titulo}>Mi Progreso</h2>
+      <div style={styles.tituloRow}>
+  <h2 style={styles.titulo}>Mi Progreso</h2>
+  <button style={styles.btnPDF} onClick={() => setMostrarReporte(true)}>
+    📄 Exportar PDF
+  </button>
+</div>
+
+{mostrarReporte && (
+  <ReporteModal onCerrar={() => setMostrarReporte(false)} />
+)}
 
       {/* Filtro de período */}
       <div style={styles.filtros}>
@@ -122,7 +133,9 @@ export default function ProgresoView() {
 
 const styles = {
   container:        { padding: '20px', maxWidth: '600px', margin: '0 auto' },
-  titulo:           { color: '#f1f5f9', fontSize: '22px', margin: '0 0 16px 0' },
+  tituloRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' },
+  titulo:    { color: '#f1f5f9', fontSize: '22px', margin: 0 },
+  btnPDF:    { backgroundColor: '#1e293b', color: '#10b981', border: '1px solid #10b981', borderRadius: '8px', padding: '8px 14px', cursor: 'pointer', fontSize: '13px', fontWeight: 'bold' },  
   filtros:          { display: 'flex', gap: '8px', marginBottom: '20px' },
   filtro:           { backgroundColor: '#1e293b', color: '#94a3b8', border: '1px solid #334155', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer', fontSize: '13px' },
   filtroActivo:     { backgroundColor: '#10b981', color: '#fff', border: '1px solid #10b981', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer', fontSize: '13px', fontWeight: 'bold' },
